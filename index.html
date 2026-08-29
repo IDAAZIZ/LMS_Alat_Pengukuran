@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Measurement Hub — SEE10123</title>
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="app-container">
+    
+    <!-- Login Page -->
+    <div id="page-login" class="page active">
+      <div class="login-container">
+        <div class="login-hero">
+          <div class="circuit-lines"></div>
+          <div style="position: relative; z-index: 2;">
+            <h1 style="font-size: 3.5rem; margin-bottom: 0;">MEASUREMENT HUB</h1>
+            <h2 style="font-size: 2rem; color: rgba(255,255,255,0.8); margin-bottom: 1.5rem;">SEE10123</h2>
+            <p style="font-size: 1.25rem; font-weight: 500;">Kenali. Pilih. Ukur. Kuasai.</p>
+          </div>
+        </div>
+        
+        <div class="login-form-container">
+          <div class="login-card">
+            <h2 class="login-title text-center mb-4">Log Masuk</h2>
+            
+            <div class="role-toggle">
+              <button type="button" class="active" data-role="student">Pelajar</button>
+              <button type="button" data-role="lecturer">Pensyarah</button>
+            </div>
+            
+            <form id="login-form">
+              <div class="mb-4">
+                <label for="name-input" class="mb-1" style="display:block; color: var(--mh-text-secondary); font-size: 0.875rem;">Nama atau ID</label>
+                <input type="text" id="name-input" class="mh-input" placeholder="Masukkan nama anda..." required>
+              </div>
+              
+              <button type="submit" class="mh-btn mh-btn-primary mh-btn-lg" style="width: 100%;">
+                Mula Eksplorasi <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Onboarding Modal -->
+    <div id="onboarding-modal" class="modal-overlay" style="display:none">
+      <div class="mh-modal">
+        <div class="onboarding-content">
+          
+          <div id="onboard-step-1" class="onboarding-step active">
+            <i class="fa-solid fa-rocket" style="font-size: 4rem; color: var(--mh-primary); margin-bottom: 1rem;"></i>
+            <h3>Selamat Datang ke Measurement Hub!</h3>
+            <p class="mt-2" style="color: var(--mh-text-secondary);">Platform interaktif untuk anda menguasai alat pengukuran elektrik. Mari mulakan pengembaraan anda!</p>
+          </div>
+          
+          <div id="onboard-step-2" class="onboarding-step">
+            <i class="fa-solid fa-book-open" style="font-size: 4rem; color: var(--mh-success); margin-bottom: 1rem;"></i>
+            <h3>Belajar Teori & Komponen</h3>
+            <p class="mt-2" style="color: var(--mh-text-secondary);">Kenali setiap komponen alat melalui nota interaktif dan diagram terperinci.</p>
+          </div>
+          
+          <div id="onboard-step-3" class="onboarding-step">
+            <i class="fa-solid fa-sliders" style="font-size: 4rem; color: var(--mh-accent); margin-bottom: 1rem;"></i>
+            <h3>Simulasi Maya (Virtual Lab)</h3>
+            <p class="mt-2" style="color: var(--mh-text-secondary);">Cuba sendiri alat-alat ini secara maya. Putar tombol, cucuk wayar, dan lihat bacaan sebenar!</p>
+          </div>
+          
+          <div id="onboard-step-4" class="onboarding-step">
+            <i class="fa-solid fa-shield-halved" style="font-size: 4rem; color: var(--mh-danger); margin-bottom: 1rem;"></i>
+            <h3>Kuasai SOP & Keselamatan</h3>
+            <p class="mt-2" style="color: var(--mh-text-secondary);">Fahami Prosedur Operasi Standard sebelum masuk ke makmal fizikal.</p>
+          </div>
+          
+          <div id="onboard-step-5" class="onboarding-step">
+            <i class="fa-solid fa-trophy" style="font-size: 4rem; color: var(--mh-primary-light); margin-bottom: 1rem;"></i>
+            <h3>Kumpul XP & Lencana</h3>
+            <p class="mt-2" style="color: var(--mh-text-secondary);">Siapkan kuiz dan cabaran untuk naik tahap (Level Up). Buktikan anda pakar pengukuran!</p>
+          </div>
+          
+          <div class="onboarding-dots">
+            <div class="onboarding-dot active"></div>
+            <div class="onboarding-dot"></div>
+            <div class="onboarding-dot"></div>
+            <div class="onboarding-dot"></div>
+            <div class="onboarding-dot"></div>
+          </div>
+          
+          <div class="flex justify-between mt-4">
+            <button id="btn-onboard-back" class="mh-btn mh-btn-outline" style="visibility:hidden;">Kembali</button>
+            <button id="btn-onboard-next" class="mh-btn mh-btn-primary">Seterusnya</button>
+            <button id="btn-onboard-start" class="mh-btn mh-btn-success" style="display:none;">Mulakan Misi</button>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+    
+    <!-- App Shell -->
+    <div id="app-shell" style="display:none">
+      
+      <!-- Sidebar -->
+      <aside id="sidebar">
+        <div class="sidebar-header">
+          <i class="fa-solid fa-microchip" style="font-size: 2rem; color: var(--mh-primary); margin-bottom: 0.5rem;"></i>
+          <h2>MEASUREMENT HUB</h2>
+          <p>SEE10123</p>
+        </div>
+        
+        <nav class="sidebar-nav">
+          <a data-page="page-dashboard" class="nav-item active">
+            <i class="fa-solid fa-house"></i>
+            <span>Dashboard</span>
+          </a>
+          <a data-page="page-belajar" class="nav-item">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>Laluan Belajar</span>
+          </a>
+          <a data-page="page-kenali-alat" class="nav-item">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <span>Kenali Alat</span>
+          </a>
+          <a data-page="page-pilih-alat" class="nav-item">
+            <i class="fa-solid fa-code-branch"></i>
+            <span>Pilih Alat (Senario)</span>
+          </a>
+          <a data-page="page-sop-lab" class="nav-item">
+            <i class="fa-solid fa-clipboard-check"></i>
+            <span>SOP & Keselamatan</span>
+          </a>
+          <a data-page="page-simulasi" class="nav-item">
+            <i class="fa-solid fa-gamepad"></i>
+            <span>Makmal Maya</span>
+          </a>
+          <a data-page="page-kuiz" class="nav-item">
+            <i class="fa-solid fa-clipboard-question"></i>
+            <span>Uji Minda</span>
+          </a>
+          <a data-page="page-cabaran" class="nav-item">
+            <i class="fa-solid fa-ranking-star"></i>
+            <span>Cabaran Berjadual</span>
+          </a>
+          <a data-page="page-kemajuan" class="nav-item">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Kemajuan Saya</span>
+          </a>
+          
+          <div class="sidebar-divider" style="height: 1px; background: var(--mh-glass-border); margin: 1rem 1.5rem;"></div>
+          
+          <a data-page="page-ai-tutor" class="nav-item">
+            <i class="fa-solid fa-robot"></i>
+            <span>AI Tutor</span>
+          </a>
+          <a data-page="page-pensyarah" class="nav-item" style="display:none;" id="nav-lecturer">
+            <i class="fa-solid fa-users-gear"></i>
+            <span>Panel Pensyarah</span>
+          </a>
+        </nav>
+        
+        <div class="sidebar-footer">
+          <div class="flex items-center gap-2 mb-4">
+            <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--mh-glass); display: flex; align-items: center; justify-content: center;">
+              <i class="fa-solid fa-user text-muted"></i>
+            </div>
+            <div>
+              <div id="sidebar-user-name" style="font-weight: 600; font-size: 0.875rem;">Pelajar</div>
+              <div class="xp-display" style="font-size: 0.75rem; color: var(--mh-accent);">
+                <i class="fa-solid fa-bolt"></i> <span id="sidebar-xp">0 XP</span>
+              </div>
+            </div>
+          </div>
+          <button id="btn-logout" class="mh-btn mh-btn-outline mh-btn-sm" style="width: 100%;">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i> Log Keluar
+          </button>
+        </div>
+      </aside>
+      
+      <!-- Mobile Bottom Nav -->
+      <nav id="mobile-nav">
+        <a data-page="page-dashboard" class="nav-item active">
+          <i class="fa-solid fa-house"></i>
+          <span>Utama</span>
+        </a>
+        <a data-page="page-belajar" class="nav-item">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <span>Belajar</span>
+        </a>
+        <a data-page="page-simulasi" class="nav-item">
+          <i class="fa-solid fa-gamepad"></i>
+          <span>Simulasi</span>
+        </a>
+        <a data-page="page-kemajuan" class="nav-item">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>Rekod</span>
+        </a>
+        <a data-page="page-ai-tutor" class="nav-item">
+          <i class="fa-solid fa-robot"></i>
+          <span>Tutor</span>
+        </a>
+      </nav>
+      
+      <!-- Main Content -->
+      <main id="main-content">
+        
+        <!-- Pages -->
+        <div id="page-dashboard" class="page">
+          <h2>Dashboard</h2>
+          <!-- Dashboard content injected by JS -->
+        </div>
+        
+        <div id="page-belajar" class="page">
+          <h2>Laluan Belajar</h2>
+          <!-- Learning path content -->
+        </div>
+        
+        <div id="page-kenali-alat" class="page">
+          <h2>Kenali Alat</h2>
+          <!-- Tools grid -->
+        </div>
+        
+        <div id="page-tool-detail" class="page">
+          <!-- Tool details -->
+        </div>
+        
+        <div id="page-pilih-alat" class="page">
+          <h2>Senario: Pilih Alat yang Tepat</h2>
+          <!-- Scenarios -->
+        </div>
+        
+        <div id="page-sop-lab" class="page">
+          <h2>SOP & Keselamatan</h2>
+          <!-- SOP Drag and Drop -->
+        </div>
+        
+        <div id="page-simulasi" class="page">
+          <h2>Makmal Maya (Simulator)</h2>
+          <!-- Simulators -->
+        </div>
+        
+        <div id="page-kuiz" class="page">
+          <h2>Uji Minda</h2>
+          <!-- Quiz list/interface -->
+        </div>
+        
+        <div id="page-cabaran" class="page">
+          <h2>Cabaran Berjadual</h2>
+          <!-- Challenges -->
+        </div>
+        
+        <div id="page-kemajuan" class="page">
+          <h2>Kemajuan Saya</h2>
+          <!-- Progress charts -->
+        </div>
+        
+        <div id="page-pensyarah" class="page">
+          <h2>Panel Pensyarah</h2>
+          <!-- Lecturer dashboard -->
+        </div>
+        
+        <div id="page-ai-tutor" class="page">
+          <h2>AI Tutor</h2>
+          <!-- Tutor chat -->
+        </div>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+  
+  <!-- Generic Modal -->
+  <div id="modal-container" class="modal-overlay" style="display:none">
+    <div class="mh-modal" id="modal-content-area">
+      <!-- Modal injected dynamically -->
+    </div>
+  </div>
+  
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/simulators.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
